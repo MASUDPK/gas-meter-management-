@@ -1,0 +1,342 @@
+{
+  "entities": {
+    "Customer": {
+      "title": "Customer",
+      "description": "Master flat and tenant profile with latest meter reading and billing summary for Jamila Bhavan.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the authenticated Firebase owner/admin managing this record."
+        },
+        "flat": {
+          "type": "string",
+          "description": "Fixed flat identifier (e.g. A-2, A-8)."
+        },
+        "meter": {
+          "type": "string",
+          "description": "Gas meter serial number assigned to the flat."
+        },
+        "name": {
+          "type": "string",
+          "description": "Tenant or customer full name."
+        },
+        "mobile": {
+          "type": "string",
+          "description": "Tenant mobile phone number for WhatsApp billing."
+        },
+        "previous": {
+          "type": "number",
+          "description": "Previous meter reading."
+        },
+        "current": {
+          "type": "number",
+          "description": "Current meter reading."
+        },
+        "unit": {
+          "type": "number",
+          "description": "Consumed gas units."
+        },
+        "gasRate": {
+          "type": "number",
+          "description": "Gas unit price rate in BDT."
+        },
+        "serviceCharge": {
+          "type": "number",
+          "description": "Monthly service charge in BDT."
+        },
+        "previousDue": {
+          "type": "number",
+          "description": "Carried forward unpaid balance in BDT."
+        },
+        "discount": {
+          "type": "number",
+          "description": "Discount amount in BDT."
+        },
+        "lateFee": {
+          "type": "number",
+          "description": "Late payment fee in BDT."
+        },
+        "bill": {
+          "type": "number",
+          "description": "Total payable bill in BDT."
+        },
+        "paid": {
+          "type": "number",
+          "description": "Paid amount in BDT."
+        },
+        "due": {
+          "type": "number",
+          "description": "Remaining due amount in BDT."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Paid", "Due", "Partial", "Overdue"],
+          "description": "Billing status."
+        },
+        "readingDate": {
+          "type": "string",
+          "description": "Meter reading date string (yyyy-MM-dd)."
+        },
+        "remarks": {
+          "type": "string",
+          "description": "Optional billing remarks."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() at creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on each update."
+        }
+      },
+      "required": [
+        "userId",
+        "flat",
+        "meter",
+        "name",
+        "mobile",
+        "previous",
+        "current",
+        "unit",
+        "gasRate",
+        "serviceCharge",
+        "previousDue",
+        "discount",
+        "lateFee",
+        "bill",
+        "paid",
+        "due",
+        "status",
+        "readingDate",
+        "remarks",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "MonthlyBill": {
+      "title": "MonthlyBill",
+      "description": "Month-isolated gas meter reading and billing record for a flat.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the authenticated Firebase owner/admin."
+        },
+        "flat": {
+          "type": "string",
+          "description": "Fixed flat identifier."
+        },
+        "billingMonth": {
+          "type": "string",
+          "description": "Billing month label (e.g. September 2026)."
+        },
+        "meter": {
+          "type": "string",
+          "description": "Gas meter serial number."
+        },
+        "name": {
+          "type": "string",
+          "description": "Tenant or customer full name."
+        },
+        "mobile": {
+          "type": "string",
+          "description": "Tenant mobile phone number."
+        },
+        "previous": {
+          "type": "number",
+          "description": "Previous meter reading."
+        },
+        "current": {
+          "type": "number",
+          "description": "Current meter reading."
+        },
+        "unit": {
+          "type": "number",
+          "description": "Consumed gas units."
+        },
+        "gasRate": {
+          "type": "number",
+          "description": "Gas unit price rate in BDT."
+        },
+        "serviceCharge": {
+          "type": "number",
+          "description": "Monthly service charge in BDT."
+        },
+        "previousDue": {
+          "type": "number",
+          "description": "Carried forward previous due in BDT."
+        },
+        "discount": {
+          "type": "number",
+          "description": "Discount amount in BDT."
+        },
+        "lateFee": {
+          "type": "number",
+          "description": "Late payment fee in BDT."
+        },
+        "bill": {
+          "type": "number",
+          "description": "Total bill for the month in BDT."
+        },
+        "paid": {
+          "type": "number",
+          "description": "Paid amount for the month in BDT."
+        },
+        "due": {
+          "type": "number",
+          "description": "Remaining due for the month in BDT."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["Active", "Paid", "Due", "Partial", "Overdue"],
+          "description": "Monthly bill payment status."
+        },
+        "readingDate": {
+          "type": "string",
+          "description": "Meter reading date string (yyyy-MM-dd)."
+        },
+        "remarks": {
+          "type": "string",
+          "description": "Optional billing remarks."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() at creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() on each update."
+        }
+      },
+      "required": [
+        "userId",
+        "flat",
+        "billingMonth",
+        "meter",
+        "name",
+        "mobile",
+        "previous",
+        "current",
+        "unit",
+        "gasRate",
+        "serviceCharge",
+        "previousDue",
+        "discount",
+        "lateFee",
+        "bill",
+        "paid",
+        "due",
+        "status",
+        "readingDate",
+        "remarks",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Recorded gas bill payment transaction linked to a flat and billing month.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID of the authenticated Firebase owner/admin."
+        },
+        "flat": {
+          "type": "string",
+          "description": "Flat identifier."
+        },
+        "customer": {
+          "type": "string",
+          "description": "Tenant or payer name."
+        },
+        "amount": {
+          "type": "number",
+          "description": "Payment amount in BDT."
+        },
+        "date": {
+          "type": "string",
+          "description": "Payment date string (yyyy-MM-dd)."
+        },
+        "billingMonth": {
+          "type": "string",
+          "description": "Associated billing month (e.g. September 2026)."
+        },
+        "method": {
+          "type": "string",
+          "description": "Payment method (Cash, Bank, Mobile Banking)."
+        },
+        "remarks": {
+          "type": "string",
+          "description": "Optional payment notes or transaction ID."
+        },
+        "clientTimestamp": {
+          "type": "number",
+          "description": "Original epoch millisecond timestamp for chronological sorting and Room cache parity."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp set via FieldValue.serverTimestamp() at creation."
+        }
+      },
+      "required": [
+        "userId",
+        "flat",
+        "customer",
+        "amount",
+        "date",
+        "billingMonth",
+        "method",
+        "remarks",
+        "clientTimestamp",
+        "createdAt"
+      ]
+    },
+    "Admin": {
+      "title": "Admin",
+      "description": "Server-provisioned admin record granting verified administrative privileges.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "description": "Verified administrator email address."
+        },
+        "role": {
+          "type": "string",
+          "description": "Role label (admin)."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when admin access was granted."
+        }
+      },
+      "required": ["email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/customers/{flatId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Master flat and tenant profiles scoped to the authenticated admin/user."
+    },
+    "/users/{userId}/monthly_bills/{billId}": {
+      "schema": { "$ref": "#/entities/MonthlyBill" },
+      "description": "Month-by-month gas meter readings and bill records scoped to the authenticated admin/user."
+    },
+    "/users/{userId}/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Payment history transactions scoped to the authenticated admin/user."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/Admin" },
+      "description": "Read-only admin registry managed out-of-band; client writes are forbidden."
+    }
+  }
+}
